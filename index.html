@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Greeley Dental Care — Implants, Cosmetic & Family Dentistry in Greeley, CO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ─── RESET & BASE ──────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-black:       #0a0a0a;
+      --bg-near-black:  #0d0d0d;
+      --bg-dark:        #141414;
+      --bg-card:        #1a1a1a;
+      --bg-card-2:      #202020;
+      --text-white:     #ffffff;
+      --text-light:     #f0f0f0;
+      --text-muted:     #c8c8c8;
+      --text-subtle:    #888888;
+      --gold:           #d4a843;
+      --gold-light:     #e8c070;
+      --gold-dark:      #b8922e;
+      --green:          #4caf82;
+      --sage:           #4a5c48;
+      --border-subtle:  rgba(255,255,255,0.08);
+      --border-gold:    rgba(212,168,67,0.25);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg-black);
+      color: var(--text-light);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ─── ANIMATIONS ────────────────────────────────────────────── */
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(212,168,67,0.4); }
+      50%       { box-shadow: 0 0 0 12px rgba(212,168,67,0); }
+    }
+    @keyframes shimmer {
+      0%   { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+
+    .animate-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .animate-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .animate-delay-1 { transition-delay: 0.1s; }
+    .animate-delay-2 { transition-delay: 0.2s; }
+    .animate-delay-3 { transition-delay: 0.3s; }
+    .animate-delay-4 { transition-delay: 0.4s; }
+    .animate-delay-5 { transition-delay: 0.5s; }
+
+    /* ─── ANNOUNCEMENT BAR ──────────────────────────────────────── */
+    .announcement-bar {
+      background: linear-gradient(90deg, #1a1a1a 0%, #222 50%, #1a1a1a 100%);
+      border-bottom: 1px solid var(--border-gold);
+      text-align: center;
+      padding: 10px 20px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.03em;
+      animation: fadeInDown 0.5s ease both;
+    }
+    .announcement-bar span.gold {
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .announcement-bar a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    /* ─── NAV ───────────────────────────────────────────────────── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10,10,10,0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 14px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      animation: fadeInDown 0.5s ease 0.1s both;
+    }
+    .nav-logo img {
+      height: 44px;
+      width: auto;
+    }
+    .nav-cta {
+      display: inline-block;
+      background: var(--gold);
+      color: #0a0a0a;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 11px 24px;
+      border-radius: 6px;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+      white-space: nowrap;
+    }
+    .nav-cta:hover {
+      background: var(--gold-light);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 20px rgba(212,168,67,0.35);
+    }
+
+    /* ─── HERO ──────────────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 100px 24px 80px;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 40%, rgba(74,92,72,0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 40% at 80% 80%, rgba(212,168,67,0.06) 0%, transparent 60%),
+        #0a0a0a;
+      z-index: 0;
+    }
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 50%, rgba(212,168,67,0.04) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(74,92,72,0.08) 0%, transparent 50%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 860px;
+      margin: 0 auto;
+      animation: fadeInUp 0.8s ease 0.2s both;
+    }
+    .hero-callout {
+      display: inline-block;
+      background: rgba(212,168,67,0.1);
+      border: 1px solid var(--border-gold);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 7px 18px;
+      border-radius: 40px;
+      margin-bottom: 28px;
+    }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(38px, 6vw, 72px);
+      font-weight: 500;
+      line-height: 1.12;
+      color: var(--text-white);
+      margin-bottom: 24px;
+      letter-spacing: -0.01em;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+    .hero-sub {
+      font-size: clamp(16px, 2vw, 19px);
+      color: var(--text-muted);
+      max-width: 640px;
+      margin: 0 auto 40px;
+      line-height: 1.65;
+      font-weight: 300;
+    }
+    .hero-sub strong {
+      color: var(--text-light);
+      font-weight: 500;
+    }
+    .btn-primary {
+      display: inline-block;
+      background: var(--gold);
+      color: #0a0a0a;
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 16px 38px;
+      border-radius: 7px;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+      animation: pulse 2.5s ease-in-out 1.5s infinite;
+    }
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(212,168,67,0.4);
+    }
+    .hero-micro {
+      margin-top: 18px;
+      font-size: 13px;
+      color: var(--text-subtle);
+    }
+    .hero-micro .stars {
+      color: var(--gold);
+      font-size: 15px;
+      letter-spacing: 2px;
+    }
+
+    /* ─── VIDEO SECTION ─────────────────────────────────────────── */
+    .video-section {
+      padding: 80px 24px;
+      background: var(--bg-near-black);
+      text-align: center;
+    }
+    .video-label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+    .video-section h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 500;
+      color: var(--text-white);
+      margin-bottom: 12px;
+    }
+    .video-section p {
+      color: var(--text-muted);
+      font-size: 16px;
+      max-width: 520px;
+      margin: 0 auto 40px;
+    }
+    .video-wrapper {
+      position: relative;
+      max-width: 800px;
+      margin: 0 auto;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.6), 0 0 0 1px var(--border-gold);
+      background: #111;
+      aspect-ratio: 16 / 9;
+      cursor: pointer;
+    }
+    .video-wrapper::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(74,92,72,0.15) 0%, rgba(212,168,67,0.05) 100%);
+      z-index: 1;
+    }
+    .video-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+    .play-btn {
+      width: 76px;
+      height: 76px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      animation: pulse 2.5s ease-in-out infinite;
+    }
+    .video-wrapper:hover .play-btn {
+      transform: scale(1.08);
+      box-shadow: 0 0 40px rgba(212,168,67,0.5);
+    }
+    .play-btn svg {
+      width: 28px;
+      height: 28px;
+      fill: #0a0a0a;
+      margin-left: 4px;
+    }
+    .video-placeholder-text {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-white);
+      letter-spacing: 0.03em;
+    }
+    .video-placeholder-sub {
+      font-size: 12px;
+      color: var(--text-subtle);
+      margin-top: 6px;
+    }
+    .video-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.35;
+    }
+    .video-cta {
+      margin-top: 36px;
+    }
+
+    /* ─── CREDIBILITY BAR ───────────────────────────────────────── */
+    .credibility-bar {
+      background: var(--bg-dark);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 36px 24px;
+    }
+    .credibility-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+    .cred-item {
+      text-align: center;
+    }
+    .cred-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 36px;
+      font-weight: 600;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .cred-label {
+      font-size: 12px;
+      color: var(--text-subtle);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+    .cred-divider {
+      width: 1px;
+      height: 50px;
+      background: var(--border-subtle);
+    }
+
+    /* ─── SECTION LAYOUT ────────────────────────────────────────── */
+    section {
+      padding: 100px 24px;
+    }
+    .section-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+      display: block;
+    }
+    .section-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(32px, 4.5vw, 52px);
+      font-weight: 500;
+      color: var(--text-white);
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+    .section-heading em {
+      font-style: italic;
+      color: var(--gold);
+    }
+    .section-sub {
+      font-size: 17px;
+      color: var(--text-muted);
+      max-width: 680px;
+      line-height: 1.7;
+      font-weight: 300;
+    }
+    .section-sub strong {
+      color: var(--text-light);
+      font-weight: 500;
+    }
+    .text-center { text-align: center; }
+    .text-center .section-sub { margin: 0 auto; }
+
+    /* ─── PAIN SECTION ──────────────────────────────────────────── */
+    .pain-section {
+      background: #0e0e0e;
+    }
+    .pain-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-top: 52px;
+    }
+    .pain-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 28px;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+    .pain-card:hover {
+      border-color: rgba(212,168,67,0.2);
+      transform: translateY(-3px);
+    }
+    .pain-icon {
+      font-size: 26px;
+      margin-bottom: 14px;
+      display: block;
+    }
+    .pain-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--text-white);
+      margin-bottom: 10px;
+    }
+    .pain-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* ─── SOLUTION SECTION ──────────────────────────────────────── */
+    .solution-section {
+      background: var(--bg-near-black);
+    }
+    .solution-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: center;
+      margin-top: 0;
+    }
+    .solution-img {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+      position: relative;
+    }
+    .solution-img img {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+      display: block;
+    }
+    .solution-img::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgba(212,168,67,0.12);
+      border-radius: 12px;
+      pointer-events: none;
+    }
+
+    /* ─── BULLETS ───────────────────────────────────────────────── */
+    .bullets-section {
+      background: #0b0b0b;
+    }
+    .bullets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 52px;
+    }
+    .bullet-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 26px 28px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+    .bullet-card:hover {
+      border-color: rgba(212,168,67,0.2);
+      transform: translateY(-3px);
+    }
+    .bullet-check {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      background: rgba(76,175,130,0.12);
+      border: 1px solid rgba(76,175,130,0.25);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+    .bullet-check svg {
+      width: 14px;
+      height: 14px;
+      stroke: var(--green);
+      fill: none;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .bullet-text h4 {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-white);
+      margin-bottom: 5px;
+    }
+    .bullet-text p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ─── SOCIAL PROOF ──────────────────────────────────────────── */
+    .proof-section {
+      background: var(--bg-near-black);
+    }
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+      margin-top: 52px;
+    }
+    .proof-card {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 28px;
+      position: relative;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+    .proof-card:hover {
+      border-color: rgba(212,168,67,0.18);
+      transform: translateY(-3px);
+    }
+    .proof-stars {
+      color: var(--gold);
+      font-size: 14px;
+      letter-spacing: 2px;
+      margin-bottom: 14px;
+    }
+    .proof-quote {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 20px;
+      font-style: italic;
+    }
+    .proof-quote::before {
+      content: '\201C';
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 48px;
+      color: var(--gold);
+      line-height: 0;
+      position: relative;
+      top: 14px;
+      margin-right: 4px;
+      opacity: 0.5;
+    }
+    .proof-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .proof-author img {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--border-gold);
+    }
+    .proof-author-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--sage) 0%, #2d3a2b 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      border: 2px solid var(--border-gold);
+      flex-shrink: 0;
+    }
+    .proof-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-white);
+    }
+    .proof-location {
+      font-size: 12px;
+      color: var(--text-subtle);
+    }
+
+    /* ─── AUTHORITY SECTION ─────────────────────────────────────── */
+    .authority-section {
+      background: #0c0c0c;
+    }
+    .authority-layout {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 72px;
+      align-items: start;
+    }
+    .authority-photo-wrap {
+      position: relative;
+    }
+    .authority-photo {
+      width: 100%;
+      border-radius: 12px;
+      object-fit: cover;
+      display: block;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+    .authority-photo-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgba(212,168,67,0.12);
+      border-radius: 12px;
+      pointer-events: none;
+    }
+    .authority-badge {
+      position: absolute;
+      bottom: -16px;
+      left: 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .authority-badge strong {
+      color: var(--gold);
+      display: block;
+      font-size: 13px;
+    }
+    .authority-content {
+      padding-top: 8px;
+    }
+    .authority-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 42px;
+      font-weight: 500;
+      color: var(--text-white);
+      margin-bottom: 6px;
+    }
+    .authority-title {
+      font-size: 14px;
+      color: var(--gold);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .authority-bio {
+      font-size: 16px;
+      color: var(--text-muted);
+      line-height: 1.75;
+      margin-bottom: 28px;
+      font-weight: 300;
+    }
+    .authority-bio strong {
+      color: var(--text-light);
+      font-weight: 500;
+    }
+    .authority-credentials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+    .cred-tag {
+      background: rgba(212,168,67,0.08);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 20px;
+      letter-spacing: 0.04em;
+    }
+    .authority-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-style: italic;
+      color: var(--text-light);
+      line-height: 1.5;
+      border-left: 3px solid var(--gold);
+      padding-left: 20px;
+    }
+
+    /* ─── FINAL CTA ─────────────────────────────────────────────── */
+    .final-cta {
+      padding: 0;
+    }
+    .final-cta-inner {
+      background:
+        linear-gradient(rgba(10,10,10,0.8), rgba(10,10,10,0.8)),
+        repeating-linear-gradient(
+          45deg,
+          transparent,
+          transparent 3px,
+          rgba(255,255,255,0.01) 3px,
+          rgba(255,255,255,0.01) 6px
+        );
+      border-top: 1px solid var(--border-subtle);
+      padding: 120px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .final-cta-inner::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(212,168,67,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .final-cta-card {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      margin: 0 auto;
+      background: rgba(255,255,255,0.025);
+      border: 1px solid rgba(212,168,67,0.2);
+      border-radius: 16px;
+      padding: 64px 56px;
+      backdrop-filter: blur(10px);
+    }
+    .final-cta h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(34px, 5vw, 54px);
+      font-weight: 500;
+      color: var(--text-white);
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+    .final-cta h2 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+    .final-cta-sub {
+      font-size: 17px;
+      color: var(--text-muted);
+      margin-bottom: 40px;
+      line-height: 1.65;
+      font-weight: 300;
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .steps-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 0;
+      margin: 40px 0;
+      position: relative;
+    }
+    .steps-row::before {
+      content: '';
+      position: absolute;
+      top: 22px;
+      left: calc(16.66% + 22px);
+      right: calc(16.66% + 22px);
+      height: 1px;
+      background: var(--border-gold);
+    }
+    .step-item {
+      flex: 1;
+      max-width: 180px;
+      text-align: center;
+      position: relative;
+    }
+    .step-num {
+      width: 44px;
+      height: 44px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 700;
+      color: #0a0a0a;
+      margin: 0 auto 12px;
+      position: relative;
+      z-index: 1;
+    }
+    .step-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.4;
+      font-weight: 400;
+    }
+    .step-label strong {
+      display: block;
+      color: var(--text-white);
+      font-weight: 600;
+      margin-bottom: 3px;
+      font-size: 14px;
+    }
+    .final-cta-disclaimer {
+      font-size: 12px;
+      color: var(--text-subtle);
+      margin-top: 24px;
+    }
+
+    /* ─── FOOTER ────────────────────────────────────────────────── */
+    footer {
+      background: #050505;
+      border-top: 1px solid var(--border-subtle);
+      padding: 32px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-logo img {
+      height: 36px;
+      width: auto;
+      opacity: 0.6;
+    }
+    .footer-info {
+      font-size: 12px;
+      color: var(--text-subtle);
+      text-align: right;
+      line-height: 1.6;
+    }
+    .footer-info a {
+      color: var(--text-subtle);
+      text-decoration: none;
+    }
+    .footer-info a:hover { color: var(--gold); }
+
+    /* ─── RESPONSIVE ────────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      nav { padding: 12px 20px; }
+      .nav-logo img { height: 36px; }
+      .solution-layout,
+      .authority-layout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .authority-layout { }
+      .authority-photo-wrap { max-width: 360px; margin: 0 auto; }
+      .solution-img img { height: 280px; }
+      .credibility-inner { gap: 28px; }
+      .cred-divider { display: none; }
+      footer { flex-direction: column; text-align: center; }
+      .footer-info { text-align: center; }
+    }
+    @media (max-width: 600px) {
+      section { padding: 72px 18px; }
+      .hero { padding: 80px 18px 60px; }
+      .final-cta-card { padding: 44px 28px; }
+      .steps-row { flex-direction: column; align-items: center; gap: 28px; }
+      .steps-row::before { display: none; }
+      .step-item { max-width: 100%; }
+      .announcement-bar { font-size: 12px; padding: 8px 16px; }
+      .nav-cta { font-size: 13px; padding: 9px 18px; }
+      .proof-grid { grid-template-columns: 1fr; }
+      .bullets-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ANNOUNCEMENT BAR -->
+  <div class="announcement-bar">
+    <span class="gold">Now Accepting New Patients</span> in Greeley &amp; Northern Colorado &mdash; Limited Consultation Spots Available Each Month
+  </div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">
+      <img
+        src="https://cdn.prod.website-files.com/65d8aa43c23d4da86ef3d125/65d8aa43c23d4da86ef3d1a4_LOGO%20-%20GDC%20-%20Standard.png"
+        alt="Greeley Dental Care"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='block'"
+      />
+      <span style="display:none; font-family:'Cormorant Garamond',serif; font-size:22px; font-weight:600; color:#d4a843;">Greeley Dental Care</span>
+    </div>
+    <a href="#book" class="nav-cta">Book Free Consultation</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <span class="hero-callout">Greeley &amp; Northern Colorado's Trusted Dental Team</span>
+      <h1>
+        Stop Hiding Your Smile.<br>
+        <em>It's Time to Fix That.</em>
+      </h1>
+      <p class="hero-sub">
+        Whether you're dealing with <strong>missing teeth, chronic pain, or years of dental anxiety</strong> — Greeley Dental Care gives you a clear path to a smile you're proud to share. <strong>4.9 stars. 500+ patients transformed.</strong>
+      </p>
+      <a href="#book" class="btn-primary">Watch the Video &amp; Book Your Free Consultation</a>
+      <p class="hero-micro">
+        <span class="stars">★★★★★</span>&nbsp; 4.9 Stars &nbsp;·&nbsp; 500+ Reviews &nbsp;·&nbsp; Greeley, CO
+      </p>
+    </div>
+  </section>
+
+  <!-- VIDEO SECTION -->
+  <div class="video-section animate-in">
+    <p class="video-label">Start Here</p>
+    <h2>Watch This Short Video First</h2>
+    <p>Dr. Dhoon walks you through how Greeley Dental Care has helped over 500 patients in Northern Colorado get the smile they deserve — without the pain, fear, or judgment they expected.</p>
+
+    <div class="video-wrapper">
+      <img
+        class="video-bg-img"
+        src="https://cdn.prod.website-files.com/65d8aa43c23d4da86ef3d125/65d8aa43c23d4da86ef3d1c1_greeley-dental-care-dental-implants-05.jpg"
+        alt="Greeley Dental Care"
+      />
+      <div class="video-placeholder">
+        <div class="play-btn">
+          <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+        </div>
+        <div class="video-placeholder-text">Watch This Short Video First</div>
+        <div class="video-placeholder-sub">2 minutes &nbsp;·&nbsp; No fluff, just what you need to know</div>
+      </div>
+    </div>
+
+    <div class="video-cta animate-in animate-delay-2">
+      <a href="#book" class="btn-primary">Book Your Free Consultation &rarr;</a>
+    </div>
+  </div>
+
+  <!-- CREDIBILITY BAR -->
+  <div class="credibility-bar animate-in">
+    <div class="credibility-inner">
+      <div class="cred-item">
+        <div class="cred-number">4.9★</div>
+        <div class="cred-label">Average Rating</div>
+      </div>
+      <div class="cred-divider"></div>
+      <div class="cred-item">
+        <div class="cred-number">500+</div>
+        <div class="cred-label">Patient Reviews</div>
+      </div>
+      <div class="cred-divider"></div>
+      <div class="cred-item">
+        <div class="cred-number">3</div>
+        <div class="cred-label">Expert Doctors on Staff</div>
+      </div>
+      <div class="cred-divider"></div>
+      <div class="cred-item">
+        <div class="cred-number">15+</div>
+        <div class="cred-label">Services Offered</div>
+      </div>
+      <div class="cred-divider"></div>
+      <div class="cred-item">
+        <div class="cred-number">0</div>
+        <div class="cred-label">Judgment. Ever.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAIN SECTION -->
+  <section class="pain-section">
+    <div class="section-inner">
+      <div class="animate-in text-center">
+        <span class="section-label">Sound Familiar?</span>
+        <h2 class="section-heading">You've Been Putting This Off Long Enough</h2>
+        <p class="section-sub">Most people in Greeley dealing with dental problems aren't lazy or careless. They're <strong>scared, embarrassed, or just don't know where to start.</strong> Here's what we hear every day.</p>
+      </div>
+
+      <div class="pain-grid">
+        <div class="pain-card animate-in animate-delay-1">
+          <span class="pain-icon">😬</span>
+          <h3>You avoid smiling in photos</h3>
+          <p>Missing or damaged teeth make you self-conscious. You cover your mouth, turn away from cameras, and skip social events because of it.</p>
+        </div>
+        <div class="pain-card animate-in animate-delay-2">
+          <span class="pain-icon">😰</span>
+          <h3>You dread the dentist's chair</h3>
+          <p>Past bad experiences — pain, judgment, feeling rushed — have made you avoid dental care for years. The longer you wait, the worse the anxiety gets.</p>
+        </div>
+        <div class="pain-card animate-in animate-delay-3">
+          <span class="pain-icon">💸</span>
+          <h3>You don't know what it'll cost</h3>
+          <p>Hidden fees, unclear treatment plans, and insurance confusion have kept you from getting the care you need. You want a straight answer, not a surprise bill.</p>
+        </div>
+        <div class="pain-card animate-in animate-delay-4">
+          <span class="pain-icon">🦷</span>
+          <h3>You've tried to "live with it"</h3>
+          <p>Tooth pain, loose teeth, or gaps you've just accepted as permanent. But the truth is: every month you wait, the problem gets harder — and more expensive — to fix.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLUTION SECTION -->
+  <section class="solution-section">
+    <div class="section-inner">
+      <div class="solution-layout">
+        <div class="animate-in">
+          <span class="section-label">The Greeley Dental Care Difference</span>
+          <h2 class="section-heading">A Dental Office That Actually <em>Listens</em></h2>
+          <p class="section-sub" style="margin-bottom: 24px;">
+            Most dental offices treat you like a number. You wait 45 minutes, get a 10-minute exam, and leave with a printout of everything wrong and no real plan.
+          </p>
+          <p class="section-sub" style="margin-bottom: 24px;">
+            <strong>Greeley Dental Care is different.</strong> From your first visit, we want to understand your full dental journey — your concerns, your fears, your goals — and build a treatment plan you're actually confident in.
+          </p>
+          <p class="section-sub">
+            We use <strong>3D imaging, digital X-rays, and intraoral cameras</strong> to give you a precise, complete picture of your oral health. And we offer <strong>oral sedation</strong> for patients with anxiety, so there's no reason to keep waiting.
+          </p>
+        </div>
+        <div class="solution-img animate-in animate-delay-2">
+          <img
+            src="https://cdn.prod.website-files.com/65d8aa43c23d4da86ef3d125/65d8aa43c23d4da86ef3d1c2_greeley-dental-care-dental-implants-04.jpg"
+            alt="Dr. Dhoon explaining treatment to patient"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BULLETS SECTION -->
+  <section class="bullets-section">
+    <div class="section-inner">
+      <div class="animate-in text-center">
+        <span class="section-label">What You Get</span>
+        <h2 class="section-heading">When You Book Your Free Consultation</h2>
+        <p class="section-sub">Here's exactly what happens when you come in — no pressure, no surprises.</p>
+      </div>
+
+      <div class="bullets-grid">
+        <div class="bullet-card animate-in animate-delay-1">
+          <div class="bullet-check">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="bullet-text">
+            <h4>A complete oral health assessment — at no cost to you</h4>
+            <p>We take the time to fully evaluate your teeth, gums, and bite so you understand exactly where you stand and what your options are.</p>
+          </div>
+        </div>
+        <div class="bullet-card animate-in animate-delay-2">
+          <div class="bullet-check">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="bullet-text">
+            <h4>A clear treatment plan with transparent pricing</h4>
+            <p>No vague estimates. We walk you through every option, what it costs, and what financing or insurance options are available to you.</p>
+          </div>
+        </div>
+        <div class="bullet-card animate-in animate-delay-3">
+          <div class="bullet-check">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="bullet-text">
+            <h4>Same-day emergency care available</h4>
+            <p>Tooth pain doesn't wait. Neither do we. If you're in pain, we'll get you in and get you relief — fast.</p>
+          </div>
+        </div>
+        <div class="bullet-card animate-in animate-delay-1">
+          <div class="bullet-check">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="bullet-text">
+            <h4>Sedation options for anxious patients</h4>
+            <p>We offer oral sedation so you can get the care you need without fear, discomfort, or dread. Dental anxiety ends here.</p>
+          </div>
+        </div>
+        <div class="bullet-card animate-in animate-delay-2">
+          <div class="bullet-check">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="bullet-text">
+            <h4>Expert implant &amp; cosmetic consultation with Dr. Dhoon</h4>
+            <p>If you're missing teeth or want to transform your smile, you'll get a one-on-one consultation with an implant specialist — not a sales pitch.</p>
+          </div>
+        </div>
+        <div class="bullet-card animate-in animate-delay-3">
+          <div class="bullet-check">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="bullet-text">
+            <h4>Cherry financing &amp; most PPO insurance plans accepted</h4>
+            <p>We work with most major insurers and offer flexible financing through Cherry so cost is never a barrier to getting the smile you deserve.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCIAL PROOF -->
+  <section class="proof-section">
+    <div class="section-inner">
+      <div class="animate-in text-center">
+        <span class="section-label">What Our Patients Are Saying</span>
+        <h2 class="section-heading">500+ Greeley Patients Can't Be Wrong</h2>
+        <p class="section-sub">Real words from real people who were exactly where you are now.</p>
+      </div>
+
+      <div class="proof-grid">
+        <div class="proof-card animate-in animate-delay-1">
+          <div class="proof-stars">★★★★★</div>
+          <p class="proof-quote">Dr Dhoon and the team at Greeley Dental Care are amazing! As someone who absolutely feared and hated going to the dentist, I was so very nervous on my first visit. But these people made me feel more like a friend than a patient. They are professional, very knowledgeable and they honestly care about their patients. I have them to thank for my beautiful new smile.</p>
+          <div class="proof-author">
+            <div class="proof-author-avatar">A</div>
+            <div>
+              <div class="proof-name">Ashley T.</div>
+              <div class="proof-location">Greeley, CO</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="proof-card animate-in animate-delay-2">
+          <div class="proof-stars">★★★★★</div>
+          <p class="proof-quote">This place has the best people in the business, every single staff member from receptionist to the doctors. They have worked with me and taken amazing care of me from the very first visit, even took care of all the insurance stuff. I have never been more proud of my smile and it is literally all thanks to Greeley Dental Care!</p>
+          <div class="proof-author">
+            <div class="proof-author-avatar">N</div>
+            <div>
+              <div class="proof-name">Nathan P.</div>
+              <div class="proof-location">Greeley, CO</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="proof-card animate-in animate-delay-3">
+          <div class="proof-stars">★★★★★</div>
+          <p class="proof-quote">My first experience with this dental office was a root canal. I went in nervous but by the time they started I was comfortable and had a good experience. I also appreciated the check-up call I received a few days later. Everyone is friendly, professional and by the time you leave you feel like a name not just a number.</p>
+          <div class="proof-author">
+            <div class="proof-author-avatar">M</div>
+            <div>
+              <div class="proof-name">Mo L.</div>
+              <div class="proof-location">Greeley, CO</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="proof-card animate-in animate-delay-1">
+          <div class="proof-stars">★★★★★</div>
+          <p class="proof-quote">If you have to go to a dentist, these people are first class! They will answer your questions and take care of you in a very relaxed and caring atmosphere. Dr. Dhoon and Dr. Briskie are world class. They are both very knowledgeable, and both want nothing more than a perfect smile for you. They explain everything before your procedure so you understand what's happening.</p>
+          <div class="proof-author">
+            <div class="proof-author-avatar">C</div>
+            <div>
+              <div class="proof-name">Clyde H.</div>
+              <div class="proof-location">Greeley, CO</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="proof-card animate-in animate-delay-2">
+          <div class="proof-stars">★★★★★</div>
+          <p class="proof-quote">I had an incredible childhood dental experience and have been searching for a Greeley area dentist to meet my ridiculously high standards for myself and my family. I love this place! Kind, warm, welcoming, fantastic with kids, experts in insurance, and truly care about their patients. Fan-freaking-tastic.</p>
+          <div class="proof-author">
+            <img
+              src="https://cdn.prod.website-files.com/65d8aa43c23d4da86ef3d125/699ebb5f2c83a87bd98a6a68_fan-freaking-img.webp"
+              alt="Karen A."
+              onerror="this.style.display='none'; this.parentElement.querySelector('.proof-author-avatar-fallback').style.display='flex'"
+            />
+            <div class="proof-author-avatar proof-author-avatar-fallback" style="display:none;">K</div>
+            <div>
+              <div class="proof-name">Karen A.</div>
+              <div class="proof-location">Greeley, CO</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="proof-card animate-in animate-delay-3">
+          <div class="proof-stars">★★★★★</div>
+          <p class="proof-quote">I've neglected to go to the dentist my whole life and was terrified about what they would find. But they put me completely at ease from the first call. I had 2 extractions and didn't feel a thing. The team genuinely cares — I felt more like a person walking out than I did walking in.</p>
+          <div class="proof-author">
+            <div class="proof-author-avatar">E</div>
+            <div>
+              <div class="proof-name">Ed D.</div>
+              <div class="proof-location">Greeley, CO</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUTHORITY SECTION -->
+  <section class="authority-section">
+    <div class="section-inner">
+      <div class="authority-layout">
+        <div class="authority-photo-wrap animate-in">
+          <img
+            class="authority-photo"
+            src="https://cdn.prod.website-files.com/65d8aa43c23d4da86ef3d125/65d8aa43c23d4da86ef3d1b6_greeley-dental-care-meet-dr-dhoon.jpg"
+            alt="Dr. Taher Dhoon, DMD — Greeley Dental Care"
+          />
+          <div class="authority-badge">
+            <strong>Dr. Taher Dhoon, DMD</strong>
+            University of Pennsylvania School of Dental Medicine
+          </div>
+        </div>
+
+        <div class="authority-content animate-in animate-delay-2">
+          <span class="section-label">Meet Your Doctor</span>
+          <h2 class="authority-name">Dr. Taher Dhoon</h2>
+          <p class="authority-title">Doctor of Dental Medicine &nbsp;·&nbsp; Implant Specialist &nbsp;·&nbsp; Sedation Dentistry</p>
+
+          <p class="authority-bio">
+            Dr. Dhoon built Greeley Dental Care around a simple belief: <strong>every patient deserves to understand their options and feel genuinely cared for.</strong> He earned his Doctor of Dental Medicine degree from the prestigious University of Pennsylvania School of Dental Medicine and his BA in Physiology and Neuroscience from UC San Diego.
+          </p>
+          <p class="authority-bio">
+            He's traveled across the country — and to the Dominican Republic — to advance his skills in precision implant dentistry and complex bone grafting. He is <strong>licensed to provide oral sedation</strong>, making it possible for even the most anxious patients to finally get the care they've been putting off for years.
+          </p>
+
+          <div class="authority-credentials">
+            <span class="cred-tag">DMD — UPenn</span>
+            <span class="cred-tag">Implant Specialist</span>
+            <span class="cred-tag">Oral Sedation Licensed</span>
+            <span class="cred-tag">3D Imaging</span>
+            <span class="cred-tag">Invisalign Provider</span>
+          </div>
+
+          <blockquote class="authority-quote">
+            "I love to educate and empower patients so they can be involved in creating a lifetime smile that they'll be proud to share."
+          </blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <div class="final-cta" id="book">
+    <div class="final-cta-inner">
+      <div class="final-cta-card animate-in">
+        <h2>
+          Ready for a Smile<br>
+          <em>You're Actually Proud Of?</em>
+        </h2>
+        <p class="final-cta-sub">
+          We don't work with everyone — our consultation spots fill up fast. But if you're ready to stop putting it off and finally get the care you deserve, this is where it starts.
+        </p>
+
+        <div class="steps-row">
+          <div class="step-item">
+            <div class="step-num">1</div>
+            <div class="step-label">
+              <strong>Book Your Spot</strong>
+              Click the button below to schedule your free consultation
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">2</div>
+            <div class="step-label">
+              <strong>Meet Dr. Dhoon</strong>
+              Come in, get a full assessment, and see your options clearly
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">3</div>
+            <div class="step-label">
+              <strong>Start Your Plan</strong>
+              Leave with a clear treatment plan and a smile you're excited about
+            </div>
+          </div>
+        </div>
+
+        <a href="tel:9703524242" class="btn-primary" style="font-size:17px; padding:18px 44px; display:inline-block;">
+          Book Your Free Consultation &rarr;
+        </a>
+
+        <p class="final-cta-disclaimer">
+          Or call us directly: <a href="tel:9703524242" style="color: var(--gold); text-decoration:none;">(970) 352-4242</a> &nbsp;·&nbsp; 5214 W 20th Street, Greeley, CO 80634 &nbsp;·&nbsp; Mon–Fri 8am–5pm
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">
+      <img
+        src="https://cdn.prod.website-files.com/65d8aa43c23d4da86ef3d125/65d8aa43c23d4da86ef3d1a4_LOGO%20-%20GDC%20-%20Standard.png"
+        alt="Greeley Dental Care"
+        onerror="this.style.display='none'"
+      />
+    </div>
+    <div class="footer-info">
+      <div>&copy; 2026 Greeley Dental Care. All rights reserved.</div>
+      <div>5214 W 20th Street, Greeley, CO 80634 &nbsp;·&nbsp; <a href="tel:9703524242">(970) 352-4242</a></div>
+      <div style="margin-top:4px; font-size:11px;">This page is not affiliated with Facebook, Google, or any other platform.</div>
+    </div>
+  </footer>
+
+  <script>
+    // IntersectionObserver for scroll animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.animate-in').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
